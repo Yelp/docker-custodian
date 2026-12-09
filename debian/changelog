@@ -7,7 +7,7 @@ docker-custodian (0.8.2) jammy; urgency=medium
     python-dateutil to 2.9.0 and six to 1.17.0 (#70, #71)
   * Pin setuptools to 68.0.0 and drop backports.ssl-match-hostname (#70)
 
-  -- Umang Agarwalla <umang@yelp.com>  Tue, 08 Dec 2026 05:05:58 +0000
+ -- Umang Agarwalla <umang@yelp.com>  Tue, 08 Dec 2026 05:05:58 +0000
 
 docker-custodian (0.8.1) bionic; urgency=medium
 
