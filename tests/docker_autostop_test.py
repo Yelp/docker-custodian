@@ -73,11 +73,22 @@ def test_main(
 
 
 def test_get_opts_with_defaults():
-    opts = get_opts(args=['--prefix', 'one', '--prefix', 'two'])
+    opts = get_opts(args=[
+        '--prefix', 'one', '--prefix', 'two', '--max-run-time', '24h',
+    ])
     assert opts.timeout == 60
     assert opts.dry_run is False
     assert opts.prefix == ['one', 'two']
-    assert opts.max_run_time is None
+    assert opts.max_run_time is not None
+
+
+def test_get_opts_requires_max_run_time():
+    try:
+        get_opts(args=['--prefix', 'one'])
+    except SystemExit as error:
+        assert error.code == 2
+    else:
+        raise AssertionError('get_opts should exit without --max-run-time')
 
 
 def test_get_opts_with_args(now):

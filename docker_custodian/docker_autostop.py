@@ -100,6 +100,8 @@ def get_opts(args=None):
 
     if not opts.prefix:
         parser.error("Running with no --prefix will match nothing.")
+    if not opts.max_run_time:
+        parser.error("--max-run-time is required.")
 
     return opts
 
