@@ -1,3 +1,5 @@
+import docker.errors
+
 try:
     from unittest import mock
 except ImportError:
@@ -20,6 +22,18 @@ def test_stop_containers(mock_client, container, now):
 
     stop_containers(mock_client, now, matcher, False)
     matcher.assert_called_once_with('container_name')
+    mock_client.stop.assert_called_once_with(container['Id'])
+
+
+def test_stop_containers_skips_missing_container(mock_client, container, now):
+    matcher = mock.Mock(return_value=True)
+    mock_client.containers.return_value = [{'Id': 'gone'}, container]
+    mock_client.inspect_container.side_effect = [
+        docker.errors.APIError('404 Client Error: No such container'),
+        container,
+    ]
+
+    stop_containers(mock_client, now, matcher, False)
     mock_client.stop.assert_called_once_with(container['Id'])
 
 

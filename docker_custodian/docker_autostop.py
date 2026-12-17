@@ -21,7 +21,9 @@ log = logging.getLogger(__name__)
 
 def stop_containers(client, max_run_time, matcher, dry_run):
     for container_summary in client.containers():
-        container = client.inspect_container(container_summary['Id'])
+        container = inspect_container(client, container_summary['Id'])
+        if not container:
+            continue
         name = container['Name'].lstrip('/')
         if (
             matcher(name) and
@@ -35,6 +37,15 @@ def stop_containers(client, max_run_time, matcher, dry_run):
 
             if not dry_run:
                 stop_container(client, container['Id'])
+
+
+def inspect_container(client, id):
+    try:
+        return client.inspect_container(id)
+    except requests.exceptions.Timeout as e:
+        log.warn("Failed to inspect container %s: %s" % (id, e))
+    except docker.errors.APIError as ae:
+        log.warn("Error inspecting %s: %s" % (id, ae))
 
 
 def stop_container(client, id):
